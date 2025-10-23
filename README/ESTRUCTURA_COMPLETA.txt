@@ -1,0 +1,310 @@
+================================================================================
+ESTRUCTURA COMPLETA DEL PROYECTO - ABB CON FASTAPI
+================================================================================
+
+order_api/
+│
+├── src/
+│   └── order_api/
+│       ├── __init__.py
+│       ├── main.py                          ✅ ACTUALIZADO: Router ABB registrado
+│       │
+│       ├── model/
+│       │   └── abb_nino.py                  ⭐ NUEVO: Modelo ABB completo
+│       │       ├── class NodoNino
+│       │       └── class ArbolBinarioNinos
+│       │
+│       ├── schemas/
+│       │   └── nino_schema.py               ⭐ NUEVO: Schemas Pydantic
+│       │       ├── NinoCreate
+│       │       ├── NinoUpdate
+│       │       ├── NinoResponse
+│       │       ├── NinoListResponse
+│       │       └── MessageResponse
+│       │
+│       ├── service/
+│       │   └── nino_service.py              ⭐ NUEVO: Servicio Singleton
+│       │       └── class NinoService
+│       │
+│       ├── api/v1/endpoints/
+│       │   └── ninos.py                     ⭐ NUEVO: Endpoints REST
+│       │       ├── POST   /api/v1/ninos/
+│       │       ├── GET    /api/v1/ninos/{id}
+│       │       ├── PUT    /api/v1/ninos/{id}
+│       │       ├── DELETE /api/v1/ninos/{id}
+│       │       ├── GET    /api/v1/ninos/?recorrido=...
+│       │       └── POST   /api/v1/ninos/reiniciar
+│       │
+│       ├── controller/
+│       ├── config/
+│       └── ...
+│
+├── tests/
+│   ├── __init__.py
+│   ├── test_abb_model.py                    ⭐ NUEVO: 13 tests unitarios
+│   └── test_ninos_api.py                    ⭐ NUEVO: 17 tests de integración
+│
+├── README.md                                ✅ ACTUALIZADO: Sección ABB
+├── README_ABB.md                            ⭐ NUEVO: Documentación completa
+├── RESUMEN_IMPLEMENTACION.md                ⭐ NUEVO: Resumen ejecutivo
+├── GUIA_RAPIDA.md                           ⭐ NUEVO: Guía de inicio rápido
+├── ESTRUCTURA_COMPLETA.txt                  ⭐ NUEVO: Este archivo
+├── demo_api_abb.py                          ⭐ NUEVO: Script de demostración
+│
+├── requirements.txt
+├── pyproject.toml
+├── .gitignore
+└── .pre-commit-config.yaml
+
+================================================================================
+COMPONENTES PRINCIPALES
+================================================================================
+
+1. MODELO (model/abb_nino.py)
+   ├── NodoNino
+   │   ├── identificacion: int
+   │   ├── nombre: str
+   │   ├── genero: str
+   │   ├── izquierdo: NodoNino
+   │   ├── derecho: NodoNino
+   │   └── to_dict() -> dict
+   │
+   └── ArbolBinarioNinos
+       ├── raiz: NodoNino
+       ├── crear_nino(id, nombre, genero) -> dict
+       ├── leer_nino(id) -> NodoNino
+       ├── actualizar_nino(id, nombre, genero) -> dict
+       ├── podar_nino(id) -> dict
+       ├── listar_inorden() -> list[dict]
+       ├── listar_preorden() -> list[dict]
+       └── listar_postorden() -> list[dict]
+
+2. SCHEMAS (schemas/nino_schema.py)
+   ├── NinoCreate (validación de entrada)
+   ├── NinoUpdate (validación de actualización)
+   ├── NinoResponse (respuesta individual)
+   ├── NinoListResponse (respuesta de lista)
+   └── MessageResponse (mensajes de operación)
+
+3. SERVICIO (service/nino_service.py)
+   └── NinoService (Singleton)
+       ├── _arbol: ArbolBinarioNinos
+       ├── crear_nino()
+       ├── obtener_nino()
+       ├── actualizar_nino()
+       ├── eliminar_nino()
+       ├── listar_ninos_inorden()
+       ├── listar_ninos_preorden()
+       ├── listar_ninos_postorden()
+       └── reiniciar_arbol()
+
+4. API (api/v1/endpoints/ninos.py)
+   └── router: APIRouter
+       ├── POST   /ninos/              (crear_nino)
+       ├── GET    /ninos/{id}          (obtener_nino)
+       ├── PUT    /ninos/{id}          (actualizar_nino)
+       ├── DELETE /ninos/{id}          (eliminar_nino)
+       ├── GET    /ninos/              (listar_ninos)
+       └── POST   /ninos/reiniciar     (reiniciar_arbol)
+
+5. TESTS
+   ├── test_abb_model.py (13 tests)
+   │   ├── TestNodoNino
+   │   │   ├── test_crear_nodo
+   │   │   └── test_nodo_to_dict
+   │   │
+   │   └── TestArbolBinarioNinos
+   │       ├── test_crear_arbol_vacio
+   │       ├── test_crear_nino_en_arbol_vacio
+   │       ├── test_crear_multiples_ninos
+   │       ├── test_crear_nino_duplicado
+   │       ├── test_leer_nino_existente
+   │       ├── test_leer_nino_no_existente
+   │       ├── test_actualizar_nino_nombre
+   │       ├── test_actualizar_nino_genero
+   │       ├── test_actualizar_nino_no_existente
+   │       ├── test_podar_nino_sin_hijos
+   │       ├── test_podar_nino_con_un_hijo
+   │       ├── test_podar_nino_con_dos_hijos
+   │       ├── test_podar_nino_no_existente
+   │       ├── test_listar_inorden
+   │       ├── test_listar_preorden
+   │       ├── test_listar_postorden
+   │       └── test_estructura_arbol_completo
+   │
+   └── test_ninos_api.py (17 tests)
+       └── TestNinosAPI
+           ├── test_listar_ninos_inorden
+           ├── test_listar_ninos_preorden
+           ├── test_listar_ninos_postorden
+           ├── test_obtener_nino_existente
+           ├── test_obtener_nino_no_existente
+           ├── test_crear_nino_exitoso
+           ├── test_crear_nino_duplicado
+           ├── test_crear_nino_genero_invalido
+           ├── test_actualizar_nino_nombre
+           ├── test_actualizar_nino_genero
+           ├── test_actualizar_nino_completo
+           ├── test_actualizar_nino_no_existente
+           ├── test_actualizar_sin_datos
+           ├── test_eliminar_nino_existente
+           ├── test_eliminar_nino_no_existente
+           ├── test_reiniciar_arbol
+           └── test_flujo_completo_crud
+
+================================================================================
+FLUJO DE DATOS
+================================================================================
+
+REQUEST → FastAPI Router → Pydantic Schema (validación) → Service → Model → RESPONSE
+
+Ejemplo: Crear un niño
+1. POST /api/v1/ninos/ con JSON
+2. FastAPI valida con NinoCreate schema
+3. Router llama a nino_service.crear_nino()
+4. Service llama a arbol.crear_nino()
+5. Model inserta en el ABB
+6. Retorna MessageResponse
+
+================================================================================
+DATOS DE EJEMPLO
+================================================================================
+
+El árbol se inicializa con 7 niños:
+
+ID  | Nombre | Género | Posición en el árbol
+----|--------|--------|---------------------
+101 | Pedro  | M      | Izquierda-Izquierda de 103
+103 | Carlos | M      | Izquierda de 105
+104 | Lucia  | F      | Derecha de 103
+105 | Maria  | F      | Raíz
+106 | Juan   | M      | Izquierda de 107
+107 | Ana    | F      | Derecha de 105
+108 | Sofia  | F      | Derecha de 107
+
+Estructura visual:
+
+                    105 (Maria, F)
+                   /              \
+                  /                \
+           103 (Carlos, M)      107 (Ana, F)
+           /           \         /          \
+          /             \       /            \
+    101 (Pedro, M)  104 (Lucia, F)  106 (Juan, M)  108 (Sofia, F)
+
+================================================================================
+COMANDOS ÚTILES
+================================================================================
+
+# Iniciar servidor
+python -m uvicorn order_api.main:app --reload --app-dir src
+
+# Ejecutar todos los tests
+python -m pytest tests/ -v
+
+# Ejecutar tests con cobertura
+python -m pytest tests/ --cov=order_api --cov-report=html
+
+# Ejecutar demostración
+python demo_api_abb.py
+
+# Formatear código
+black src/
+
+# Linting
+ruff check src/
+
+================================================================================
+URLS IMPORTANTES
+================================================================================
+
+Servidor local:       http://localhost:8000
+Swagger UI:           http://localhost:8000/docs
+ReDoc:                http://localhost:8000/redoc
+OpenAPI JSON:         http://localhost:8000/openapi.json
+Health Check:         http://localhost:8000/health
+
+Endpoints ABB:        http://localhost:8000/api/v1/ninos/
+
+================================================================================
+VALIDACIONES IMPLEMENTADAS
+================================================================================
+
+1. Identificación:
+   - Debe ser entero positivo (> 0)
+   - Debe ser único en el árbol
+
+2. Nombre:
+   - Mínimo 1 carácter
+   - Máximo 100 caracteres
+   - Requerido al crear
+
+3. Género:
+   - Solo acepta 'M' o 'F'
+   - Case-insensitive (se convierte a mayúsculas)
+   - Requerido al crear
+
+4. Recorrido:
+   - Solo acepta: 'inorden', 'preorden', 'postorden'
+   - Default: 'inorden'
+
+================================================================================
+CÓDIGOS DE ESTADO HTTP
+================================================================================
+
+200 OK                  - Operación exitosa (GET, PUT, DELETE)
+201 Created             - Recurso creado (POST)
+400 Bad Request         - Datos inválidos o duplicados
+404 Not Found           - Recurso no encontrado
+422 Unprocessable Entity - Error de validación Pydantic
+
+================================================================================
+CARACTERÍSTICAS TÉCNICAS
+================================================================================
+
+✅ Arquitectura de capas (Model-Service-API)
+✅ Patrón Singleton para el servicio
+✅ Validación automática con Pydantic
+✅ Documentación automática con OpenAPI
+✅ Tests unitarios y de integración
+✅ Manejo de errores HTTP apropiado
+✅ Type hints en todo el código
+✅ Docstrings en todas las funciones
+✅ Separación de responsabilidades
+✅ Código limpio y mantenible
+
+================================================================================
+COMPLEJIDAD TEMPORAL
+================================================================================
+
+Operación       | Mejor Caso | Caso Promedio | Peor Caso
+----------------|------------|---------------|------------
+Insertar        | O(log n)   | O(log n)      | O(n)
+Buscar          | O(log n)   | O(log n)      | O(n)
+Actualizar      | O(log n)   | O(log n)      | O(n)
+Eliminar        | O(log n)   | O(log n)      | O(n)
+Recorrer        | O(n)       | O(n)          | O(n)
+
+Nota: El peor caso O(n) ocurre cuando el árbol está desbalanceado.
+
+================================================================================
+PRÓXIMOS PASOS / MEJORAS FUTURAS
+================================================================================
+
+- [ ] Persistencia en base de datos (SQLAlchemy)
+- [ ] Autenticación y autorización (OAuth2/JWT)
+- [ ] Paginación en listados
+- [ ] Búsqueda por nombre (no solo por ID)
+- [ ] Filtros avanzados
+- [ ] Balanceo automático del árbol (AVL o Red-Black)
+- [ ] Exportar/Importar árbol (JSON/CSV)
+- [ ] Visualización gráfica del árbol
+- [ ] Métricas y estadísticas (altura, balance, etc.)
+- [ ] Rate limiting
+- [ ] Caché con Redis
+- [ ] Logging estructurado
+- [ ] Monitoreo y observabilidad
+
+================================================================================
+FIN DEL DOCUMENTO
+================================================================================
