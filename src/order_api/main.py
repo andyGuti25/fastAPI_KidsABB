@@ -3,11 +3,11 @@ FastAPI application entry point for order_api.
 """
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from order_api.api.v1.endpoints import ninos
+from order_api.api.v1.endpoints import children
 
 app = FastAPI(
     title="Order API",
-    description="API for managing orders and Binary Search Tree for kids",
+    description="API for managing orders and Binary Search Tree for children",
     version="1.0.0",
 )
 
@@ -40,7 +40,4 @@ async def health_check():
 
 
 # Include routers
-app.include_router(ninos.router, prefix="/api/v1")
-
-
-# Test comment
+app.include_router(children.router, prefix="/api/v1")

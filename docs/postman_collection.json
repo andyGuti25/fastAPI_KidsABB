@@ -1,0 +1,202 @@
+{
+  "info": {
+    "_postman_id": "fastapi-children-bst",
+    "name": "FastAPI Children BST",
+    "description": "REST API for managing children with Binary Search Tree",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Children",
+      "item": [
+        {
+          "name": "List children - Inorder",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/v1/children/?traversal=inorder",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "v1", "children", ""],
+              "query": [
+                {
+                  "key": "traversal",
+                  "value": "inorder"
+                }
+              ]
+            },
+            "description": "Lists all children in inorder traversal (left-root-right)"
+          },
+          "response": []
+        },
+        {
+          "name": "List children - Preorder",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/v1/children/?traversal=preorder",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "v1", "children", ""],
+              "query": [
+                {
+                  "key": "traversal",
+                  "value": "preorder"
+                }
+              ]
+            },
+            "description": "Lists all children in preorder traversal (root-left-right)"
+          },
+          "response": []
+        },
+        {
+          "name": "List children - Postorder",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/v1/children/?traversal=postorder",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "v1", "children", ""],
+              "query": [
+                {
+                  "key": "traversal",
+                  "value": "postorder"
+                }
+              ]
+            },
+            "description": "Lists all children in postorder traversal (left-right-root)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get child by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/v1/children/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "v1", "children", "1"]
+            },
+            "description": "Gets a specific child by their ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Create child",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identification\": 105,\n  \"name\": \"Maria\",\n  \"gender\": \"F\",\n  \"city\": \"Bogota\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/children/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "v1", "children", ""]
+            },
+            "description": "Creates a new child in the tree"
+          },
+          "response": []
+        },
+        {
+          "name": "Update child",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Maria Updated\",\n  \"city\": \"Medellin\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/children/105",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "v1", "children", "105"]
+            },
+            "description": "Updates an existing child's data"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete child",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/v1/children/105",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "v1", "children", "105"]
+            },
+            "description": "Deletes a child from the tree"
+          },
+          "response": []
+        },
+        {
+          "name": "Reset tree",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/v1/children/reset",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "v1", "children", "reset"]
+            },
+            "description": "Resets the tree with sample data"
+          },
+          "response": []
+        },
+        {
+          "name": "Get report by city and gender",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/v1/children/KidsbyCityandGender",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "v1", "children", "KidsbyCityandGender"]
+            },
+            "description": "Returns a report of children grouped by city and gender"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/v1",
+      "type": "string"
+    }
+  ]
+}
